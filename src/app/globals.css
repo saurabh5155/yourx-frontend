@@ -1,0 +1,229 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Google Fonts ──────────────────────────────────────── */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+/* ─── CSS Variables (Light / Dark) ──────────────────────── */
+:root {
+  /* Light mode */
+  --bg:          #faf9f7;
+  --bg-sidebar:  #f0ede8;
+  --bg-surface:  #ffffff;
+  --bg-hover:    rgba(0,0,0,0.04);
+  --bg-active:   rgba(217,119,87,0.10);
+
+  --border:      #e5e2dc;
+  --border-mid:  #d5d0c8;
+
+  --text-primary:   #1a1a1a;
+  --text-secondary: #6b6b6b;
+  --text-muted:     #9b9b9b;
+  --text-accent:    #d97757;
+
+  --accent:         #d97757;
+  --accent-hover:   #c4603e;
+  --accent-soft:    rgba(217,119,87,0.12);
+
+  --msg-user-bg:    #f0ede8;
+  --msg-ai-bg:      transparent;
+
+  --input-bg:       #ffffff;
+  --input-border:   #d5d0c8;
+
+  --code-bg:        #f4f3f0;
+  --code-border:    #e5e2dc;
+
+  --shadow-sm:   0 1px 3px rgb(0 0 0 / 0.07);
+  --shadow-md:   0 4px 12px rgb(0 0 0 / 0.09);
+  --shadow-lg:   0 8px 32px rgb(0 0 0 / 0.12);
+}
+
+.dark {
+  /* Dark mode */
+  --bg:          #1a1a1a;
+  --bg-sidebar:  #141414;
+  --bg-surface:  #222222;
+  --bg-hover:    rgba(255,255,255,0.04);
+  --bg-active:   rgba(217,119,87,0.12);
+
+  --border:      #2e2e2e;
+  --border-mid:  #3a3a3a;
+
+  --text-primary:   #efefef;
+  --text-secondary: #a0a0a0;
+  --text-muted:     #666666;
+  --text-accent:    #e8896a;
+
+  --accent:         #d97757;
+  --accent-hover:   #e8896a;
+  --accent-soft:    rgba(217,119,87,0.14);
+
+  --msg-user-bg:    #2a2a2a;
+  --msg-ai-bg:      transparent;
+
+  --input-bg:       #2a2a2a;
+  --input-border:   #3a3a3a;
+
+  --code-bg:        #1e1e1e;
+  --code-border:    #2e2e2e;
+
+  --shadow-sm:   0 1px 3px rgb(0 0 0 / 0.20);
+  --shadow-md:   0 4px 12px rgb(0 0 0 / 0.28);
+  --shadow-lg:   0 8px 32px rgb(0 0 0 / 0.36);
+}
+
+/* ─── Base ───────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────── */
+::-webkit-scrollbar              { width: 5px; height: 5px; }
+::-webkit-scrollbar-track        { background: transparent; }
+::-webkit-scrollbar-thumb        { background: var(--border-mid); border-radius: 100px; }
+::-webkit-scrollbar-thumb:hover  { background: var(--text-muted); }
+
+/* ─── Selection ─────────────────────────────────────────── */
+::selection {
+  background: var(--accent-soft);
+  color: var(--text-primary);
+}
+
+/* ─── Typography utilities ───────────────────────────────── */
+.text-primary   { color: var(--text-primary); }
+.text-secondary { color: var(--text-secondary); }
+.text-muted     { color: var(--text-muted); }
+.text-accent    { color: var(--text-accent); }
+
+/* ─── Streaming cursor ───────────────────────────────────── */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+.cursor-blink::after {
+  content: "▋";
+  display: inline-block;
+  width: 0.5em;
+  animation: blink 1.1s step-end infinite;
+  color: var(--accent);
+  margin-left: 1px;
+}
+
+/* ─── Thinking dots ──────────────────────────────────────── */
+@keyframes dotBounce {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
+  40%           { transform: translateY(-5px); opacity: 1; }
+}
+
+.thinking-dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  animation: dotBounce 1.2s ease-in-out infinite;
+}
+.thinking-dot:nth-child(2) { animation-delay: 0.2s; }
+.thinking-dot:nth-child(3) { animation-delay: 0.4s; }
+
+/* ─── Code blocks ────────────────────────────────────────── */
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  font-size: 0.8125rem;
+  line-height: 1.7;
+}
+
+code {
+  font-family: "JetBrains Mono", "Fira Code", "Cascadia Code", Consolas, monospace;
+  font-size: 0.8125rem;
+}
+
+p code, li code, td code {
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  border-radius: 4px;
+  padding: 0.1em 0.4em;
+  font-size: 0.8em;
+}
+
+/* ─── Prose message content ──────────────────────────────── */
+.prose-message {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--text-primary);
+}
+.prose-message p        { margin: 0 0 0.75em; }
+.prose-message p:last-child { margin-bottom: 0; }
+.prose-message h1, .prose-message h2, .prose-message h3 {
+  font-weight: 600;
+  margin: 1em 0 0.4em;
+  color: var(--text-primary);
+}
+.prose-message h1 { font-size: 1.2em; }
+.prose-message h2 { font-size: 1.1em; }
+.prose-message h3 { font-size: 1em; }
+.prose-message ul, .prose-message ol {
+  margin: 0.4em 0 0.75em 1.25em;
+  padding: 0;
+}
+.prose-message li { margin: 0.2em 0; }
+.prose-message strong { font-weight: 600; color: var(--text-primary); }
+.prose-message em     { font-style: italic; }
+.prose-message a      { color: var(--accent); text-decoration: none; }
+.prose-message a:hover { text-decoration: underline; }
+.prose-message blockquote {
+  border-left: 3px solid var(--border-mid);
+  padding-left: 0.75em;
+  color: var(--text-secondary);
+  margin: 0.5em 0;
+}
+.prose-message hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 1em 0;
+}
+
+/* ─── Utility: glass surface ─────────────────────────────── */
+.glass {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* ─── Fade-up animation for messages ────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}
+.animate-fade-up {
+  animation: fadeUp 0.22s ease-out;
+}
+
+/* ─── Smooth focus rings ─────────────────────────────────── */
+*:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
