@@ -1,7 +1,7 @@
 "use client";
 import { Message } from "@/store/agentSlice";
 import { clsx } from "clsx";
-import { Terminal, Wrench, AlertCircle, ChevronDown, ChevronUp, Copy, Check } from "lucide-react";
+import { Terminal, Wrench, AlertCircle, ChevronDown, ChevronUp, Copy, Check, Info } from "lucide-react";
 import { useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -127,10 +127,29 @@ function MessageContent({ content }: { content: string }) {
 
 export function MessageBubble({ message }: Props) {
   const [expanded, setExpanded] = useState(false);
-  const isUser      = message.role === "user";
-  const isToolCall  = message.role === "tool_call";
+  const isUser       = message.role === "user";
+  const isToolCall   = message.role === "tool_call";
   const isToolResult = message.role === "tool_result";
-  const isError     = message.role === "error";
+  const isError      = message.role === "error";
+  const isSystem     = message.role === "system";
+
+  /* ── System / command response row ─────────────────────── */
+  if (isSystem) {
+    return (
+      <div
+        className="animate-fade-up flex items-start gap-2.5 px-3.5 py-3 rounded-xl"
+        style={{
+          background: "var(--accent-soft)",
+          border: "1px solid rgba(217,119,87,0.20)",
+        }}
+      >
+        <Info className="w-4 h-4 flex-shrink-0 mt-0.5" style={{ color: "var(--accent)" }} />
+        <div className="flex-1 text-[13px]" style={{ color: "var(--text-primary)" }}>
+          <MessageContent content={message.content} />
+        </div>
+      </div>
+    );
+  }
 
   /* ── Tool call row ─────────────────────────────────────── */
   if (isToolCall) {

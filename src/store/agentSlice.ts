@@ -1,6 +1,6 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
-export type MessageRole = "user" | "assistant" | "tool_call" | "tool_result" | "error";
+export type MessageRole = "user" | "assistant" | "tool_call" | "tool_result" | "error" | "system";
 
 export interface ToolCall {
   name: string;
@@ -18,18 +18,26 @@ export interface Message {
 
 interface AgentState {
   sessionId: string;
+  sessionName: string;
   messages: Message[];
   isStreaming: boolean;
   streamingContent: string;
   connected: boolean;
+  tokenCount: number;
+  vimMode: boolean;
+  fastMode: boolean;
 }
 
 const initialState: AgentState = {
   sessionId: "",
+  sessionName: "",
   messages: [],
   isStreaming: false,
   streamingContent: "",
   connected: false,
+  tokenCount: 0,
+  vimMode: false,
+  fastMode: false,
 };
 
 const agentSlice = createSlice({
@@ -39,12 +47,18 @@ const agentSlice = createSlice({
     setSessionId(state, action: PayloadAction<string>) {
       state.sessionId = action.payload;
     },
+    setSessionName(state, action: PayloadAction<string>) {
+      state.sessionName = action.payload;
+    },
     addMessage(state, action: PayloadAction<Message>) {
       state.messages.push(action.payload);
+      // Rough token estimate: ~1 token per 4 chars
+      state.tokenCount += Math.ceil(action.payload.content.length / 4);
     },
     appendStreamText(state, action: PayloadAction<string>) {
       state.streamingContent += action.payload;
       state.isStreaming = true;
+      state.tokenCount += Math.ceil(action.payload.length / 4);
     },
     commitStreamMessage(state) {
       if (state.streamingContent) {
@@ -65,17 +79,29 @@ const agentSlice = createSlice({
       state.messages = [];
       state.streamingContent = "";
       state.isStreaming = false;
+      state.sessionId = "";
+      state.sessionName = "";
+      state.tokenCount = 0;
+    },
+    toggleVimMode(state) {
+      state.vimMode = !state.vimMode;
+    },
+    toggleFastMode(state) {
+      state.fastMode = !state.fastMode;
     },
   },
 });
 
 export const {
   setSessionId,
+  setSessionName,
   addMessage,
   appendStreamText,
   commitStreamMessage,
   setConnected,
   clearMessages,
+  toggleVimMode,
+  toggleFastMode,
 } = agentSlice.actions;
 
 export default agentSlice.reducer;
