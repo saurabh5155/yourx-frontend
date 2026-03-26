@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useDispatch } from "react-redux";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { AppDispatch } from "@/store";
 import { loginSuccess } from "@/store/authSlice";
 import { api } from "@/lib/api";
@@ -169,6 +169,9 @@ function SubmitBtn({
 export function LoginForm() {
   const dispatch = useDispatch<AppDispatch>();
   const router = useRouter();
+  const searchParams = useSearchParams();
+  // Support ?next=/auth/cli-login?state=... redirect after login
+  const nextUrl = searchParams.get("next") ?? "/chat";
   const [tab, setTab] = useState<Tab>("login");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -208,7 +211,7 @@ export function LoginForm() {
           lastName: data.last_name,
         },
       }));
-      router.push("/chat");
+      router.push(nextUrl);
     } catch (err: any) {
       setError(err?.message ?? "Login failed. Please check your credentials.");
     } finally {
@@ -263,7 +266,7 @@ export function LoginForm() {
           lastName: data.last_name,
         },
       }));
-      router.push("/chat");
+      router.push(nextUrl);
     } catch (err: any) {
       setError(err?.message ?? "Verification failed.");
     } finally {

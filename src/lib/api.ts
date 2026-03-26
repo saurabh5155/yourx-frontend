@@ -298,6 +298,22 @@ export const api = {
     return handleResponse(res);
   },
 
+  // ------ CLI browser login -------------------------------------------------
+
+  /**
+   * Called by the /auth/cli-login page after the user clicks "Authorize CLI".
+   * Requires a valid auth token (user must already be logged in).
+   * Associates the user's session token with the CLI's pending state.
+   */
+  async cliComplete(state: string) {
+    const res = await fetch(`${API_BASE}/api/auth/cli-complete`, {
+      method: "POST",
+      headers: authHeaders(),
+      body: JSON.stringify({ state }),
+    });
+    return handleResponse(res);
+  },
+
   // ------ Health ------------------------------------------------------------
 
   async health() {
